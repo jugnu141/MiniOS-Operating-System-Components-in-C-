@@ -1,167 +1,309 @@
-# OS Components in C++
 
-A hands-on learning project for building core operating system internals from scratch using modern C++.
+# MiniOS – Operating System Components in C++
+
+![C++](https://img.shields.io/badge/C++-17-blue)
+![Platform](https://img.shields.io/badge/Platform-Linux-orange)
+![Build](https://img.shields.io/badge/Build-CMake-green)
+![License](https://img.shields.io/badge/License-MIT-yellow)
+![Status](https://img.shields.io/badge/Status-In%20Development-blue)
+
+## Overview
+
+MiniOS is a modular systems programming project focused on exploring and implementing fundamental operating system concepts using modern C++.
+
+The project bridges theoretical knowledge of operating systems with practical implementations of memory management, CPU scheduling, execution contexts, threading, and resource management.
+
+MiniOS runs in user space on an existing operating system. It is not a standalone bootable operating system.
 
 ---
 
-## Goal
+## Objectives
 
-Understand how operating systems work by implementing their key components yourself — no black boxes. Each module is self-contained, buildable, and heavily commented to explain the *why*, not just the *what*.
+- Explore the internal working of operating systems.
+- Implement core OS algorithms using C++.
+- Understand low-level memory management.
+- Study process scheduling and context switching.
+- Explore concurrency and synchronization.
+- Develop practical systems programming and debugging skills.
+
+---
+
+## Technology Stack
+
+| Technology | Purpose |
+|------------|---------|
+| C++17 | Core implementation |
+| C | Low-level programming interfaces |
+| Linux | Development environment |
+| POSIX APIs | System-level operations |
+| CMake | Build management |
+| GCC / Clang | Compilation |
+| GDB | Debugging |
+| Git | Version control |
 
 ---
 
 ## Project Structure
 
-```
-os-components-cpp/
-├── README.md
-├── CMakeLists.txt          # Top-level build config
-│
-├── 01-memory-manager/      # Memory allocation & management
-├── 02-process-scheduler/   # CPU scheduling algorithms
-├── 03-thread-library/      # User-space threading (fibers/coroutines)
-├── 04-virtual-memory/      # Paging, page tables, TLB simulation
-├── 05-file-system/         # A simple file system (FAT or ext2-like)
-├── 06-ipc/                 # Inter-process communication (pipes, semaphores, queues)
-├── 07-shell/               # A minimal Unix-like shell
-├── 08-bootloader/          # (Advanced) x86 bootloader in C++ + ASM
-└── docs/                   # Notes, diagrams, references
+```text
+MiniOS/
+├── 01-memory-manager/
+├── 02-process-scheduler/
+├── 03-thread-library/
+├── .gitignore
+├── testing.cpp
+├── LICENSE
+└── README.md
 ```
 
 ---
 
-## Modules
+## Core Modules
 
 ### 1. Memory Manager
-Build a heap allocator from scratch.
-- `malloc` / `free` equivalents using a free-list or buddy system
-- Fragmentation handling
-- Memory pool allocator
-- **Concepts:** heap layout, pointer arithmetic, alignment, sbrk/mmap
+
+Explores dynamic memory allocation and heap management through custom memory management techniques.
+
+Topics covered:
+
+- Heap memory organization
+- Dynamic memory allocation
+- Pointer arithmetic
+- Free-list allocation
+- Memory fragmentation
+- Memory alignment
+- Memory pool management
+
+OS concepts:
+
+Heap, stack, memory allocation, internal fragmentation,
+external fragmentation, and resource management.
 
 ### 2. Process Scheduler
-Simulate how an OS decides which process runs next.
-- First-Come-First-Served (FCFS)
+
+Simulates CPU scheduling policies used by operating
+systems to manage process execution.
+
+Scheduling algorithms explored:
+
+- First Come First Served (FCFS)
 - Shortest Job First (SJF)
-- Round Robin with configurable quantum
-- Priority scheduling with aging (to prevent starvation)
-- **Concepts:** PCB (Process Control Block), context switching, scheduling queues
+- Round Robin (RR)
+- Priority Scheduling
+- Priority Scheduling with Aging
 
-### 3. Thread Library
-Implement cooperative user-space threads without using `pthreads`.
-- Context save/restore using `ucontext_t` or `setjmp/longjmp`
-- Thread create, yield, join, exit
-- Simple mutex (spinlock and sleep-based)
-- **Concepts:** stack frames, execution context, synchronization primitives
+Key performance metrics:
 
-### 4. Virtual Memory Simulator
-Simulate paging and address translation.
-- Page table walk (single-level and multi-level)
-- TLB (Translation Lookaside Buffer) simulation
-- Page replacement algorithms: FIFO, LRU, Optimal, Clock
-- **Concepts:** virtual vs physical addresses, page faults, working set
+- Waiting time
+- Turnaround time
+- Response time
+- CPU utilization
+- Throughput
 
-### 5. File System
-Build a simple file system stored in a flat binary file.
-- Superblock, inode table, data blocks
-- Create, read, write, delete files and directories
-- Basic journaling for crash recovery
-- **Concepts:** inodes, block allocation, directory entries, VFS layer
+OS concepts:
 
-### 6. Inter-Process Communication (IPC)
-Implement classic IPC mechanisms.
-- Named and unnamed pipes
-- Message queues (FIFO)
-- Shared memory segments
-- Semaphores (counting and binary)
-- **Concepts:** producer-consumer problem, deadlock, race conditions
+Process Control Block (PCB), ready queues, scheduling
+policies, starvation, fairness, and context switching.
 
-### 7. Shell
-Write a minimal Unix-like command interpreter.
-- Command parsing and tokenization
-- `fork` + `exec` to launch processes
-- Pipes (`cmd1 | cmd2`), redirection (`>`, `<`, `>>`)
-- Background jobs (`&`), signal handling (`Ctrl+C`, `Ctrl+Z`)
-- **Concepts:** process creation, file descriptors, signals, job control
+### 3. User-Space Thread Library
 
-### 8. Bootloader (Advanced)
-Write a tiny x86 bootloader that boots into a C++ kernel.
-- 16-bit real mode → 32-bit protected mode switch
-- Load and jump to a C++ kernel entry point
-- Print text to VGA framebuffer
-- **Concepts:** x86 boot process, GDT, segmentation, linker scripts
+Explores cooperative thread execution and execution
+context management in user space.
+
+Topics covered:
+
+- Thread lifecycle management
+- Thread creation and termination
+- Cooperative scheduling
+- Context saving and restoration
+- Thread yielding
+- Stack management
+- Synchronization fundamentals
+
+OS concepts:
+
+Threads, execution context, concurrency, race conditions,
+context switching, and synchronization.
 
 ---
 
-## Prerequisites
+## Development Roadmap
 
-| Area | What you need |
-|------|--------------|
-| C++ | Comfortable with C++17 (pointers, templates, RAII) |
-| C | Basic C knowledge (useful for syscalls, low-level APIs) |
-| OS Theory | Optional but helpful — read alongside an OS textbook |
-| Tools | `g++`/`clang++`, `cmake`, `make`, `gdb` |
+| Module | Status |
+|--------|--------|
+| Memory Manager | Available |
+| CPU Scheduler | Available |
+| User-Space Thread Library | Available |
+| Virtual Memory Simulator | Planned |
+| Inter-Process Communication | Planned |
+| File System Simulator | Planned |
+| Unix-like Shell | Planned |
+| Bootloader | Future Scope |
+
+Available modules are under development and testing.
+
+### Virtual Memory Simulator
+
+- Paging and address translation
+- Page tables
+- Translation Lookaside Buffer (TLB)
+- FIFO, LRU, Optimal and Clock page replacement
+- Page fault analysis
+
+### Inter-Process Communication
+
+- Pipes
+- Shared memory
+- Message queues
+- Semaphores
+- Producer-consumer synchronization
+
+### File System Simulator
+
+- Inode management
+- Block allocation
+- File and directory operations
+- Persistent storage
+- Basic crash recovery
+
+### Unix-like Shell
+
+- Command parsing
+- Process creation using fork and exec
+- Input/output redirection
+- Pipes and signal handling
+- Background process management
 
 ---
 
-## Build & Run
+## Operating System Concepts
 
-Each module has its own `CMakeLists.txt`. To build a single module:
+| Category | Concepts |
+|----------|----------|
+| Process Management | Scheduling, PCB, process lifecycle |
+| Memory Management | Heap, allocation, fragmentation |
+| Thread Management | Thread lifecycle, context switching |
+| Concurrency | Race conditions, synchronization |
+| Data Structures | Queues, linked lists, priority queues |
+| Systems Programming | Pointers, resource management |
+| Virtual Memory | Paging and page replacement (planned) |
+| IPC | Shared memory and pipes (planned) |
+| File Systems | Inodes and block allocation (planned) |
+
+---
+
+## Getting Started
+
+### Prerequisites
+
+- Linux or a compatible development environment
+- GCC or Clang compiler with C++17 support
+- CMake
+- Make
+- Git
+
+### Clone the Repository
+
+```bash
+git clone https://github.com/jugnu141/MiniOS-Operating-System-Components-in-C-.git
+
+cd MiniOS-Operating-System-Components-in-C-
+```
+
+### Build the Process Scheduler
+
+If the module contains a CMake configuration:
 
 ```bash
 cd 02-process-scheduler
-mkdir build && cd build
-cmake ..
-make
-./scheduler
+cmake -S . -B build
+cmake --build build
 ```
 
-To build everything from the root:
+Run the generated executable from the build directory.
 
-```bash
-mkdir build && cd build
-cmake ..
-make
-```
+Other modules can be compiled independently according
+to their available source files and build configurations.
 
 ---
 
-## Learning Path (Recommended Order)
+## Learning Outcomes
 
-1. **Memory Manager** — fundamentals of pointers and manual memory
-2. **Process Scheduler** — understand the CPU time-sharing illusion
-3. **Thread Library** — see how concurrency is actually implemented
-4. **IPC** — learn how isolated processes communicate
-5. **Virtual Memory** — understand why every process has its "own" RAM
-6. **File System** — persist data beyond process lifetime
-7. **Shell** — tie it all together with a real user-facing interface
-8. **Bootloader** — go all the way to bare metal (optional, advanced)
+This project provides practical exposure to:
 
----
-
-## Recommended Reading
-
-- **Operating Systems: Three Easy Pieces** — Arpaci-Dusseau (free at ostep.org)
-- **Modern Operating Systems** — Tanenbaum
-- **The Linux Programming Interface** — Kerrisk (for Linux syscall details)
-- **Computer Systems: A Programmer's Perspective (CS:APP)** — Bryant & O'Hallaron
+- Low-level C++ programming
+- Operating system architecture
+- CPU scheduling algorithms
+- Memory allocation strategies
+- Thread lifecycle management
+- Concurrency and synchronization
+- Linux systems programming
+- Algorithm design and complexity analysis
+- Software debugging and resource management
 
 ---
 
-## C++ Concepts You Will Practice
+## Applications
 
-- Raw pointers and manual memory management
-- Templates and generic data structures
-- RAII and smart pointers (where appropriate)
-- `std::atomic` and memory ordering
-- Low-level system calls via POSIX APIs
-- Bit manipulation and bitfields
-- Linker scripts and binary layout (bootloader module)
+The concepts explored in MiniOS are relevant to:
+
+- Operating system development
+- Android platform engineering
+- Linux systems programming
+- Embedded software development
+- Device platform engineering
+- Concurrent software systems
+- Performance-critical applications
+
+---
+
+## Future Enhancements
+
+- Unified command-line interface
+- Interactive scheduling visualization
+- Memory allocation statistics
+- Automated unit and integration tests
+- Performance benchmarking
+- Virtual memory simulation
+- POSIX-based IPC implementation
+- Improved documentation
+
+---
+
+## Maintainer
+
+**Md Nawaz Alam**
+
+B.Tech – Electronics and Communication Engineering  
+Jaypee Institute of Information Technology, Noida
+
+Interests: Software Engineering, Systems Programming,
+Operating Systems, Backend Development and DSA.
+
+- GitHub: [jugnu141](https://github.com/jugnu141)
+- LinkedIn: [nawaz141](https://www.linkedin.com/in/nawaz141/)
+- LeetCode: [jugnu141](https://leetcode.com/u/jugnu141/)
+
+---
+
+## Acknowledgements
+
+This project builds upon the open-source
+[OS-COMPONENTS-CPP](https://github.com/PoojaGoel-IIT/OS-COMPONENTS-CPP)
+repository and is intended for continued learning,
+experimentation and independent development.
+
+Credit belongs to the original contributors for their
+respective implementations.
 
 ---
 
 ## License
 
-MIT License — see [LICENSE](LICENSE) for details.
+This project is distributed under the MIT License.
+See the [LICENSE](LICENSE) file for details.
+Original copyright and license notices are retained.
 
-Feel free to use, modify, fork, and learn from this project.
+---
+
+If you find this project useful, consider giving it a star!
