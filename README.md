@@ -286,15 +286,7 @@ Operating Systems, Backend Development and DSA.
 
 ---
 
-## Acknowledgements
 
-This project builds upon the open-source
-[OS-COMPONENTS-CPP](https://github.com/PoojaGoel-IIT/OS-COMPONENTS-CPP)
-repository and is intended for continued learning,
-experimentation and independent development.
-
-Credit belongs to the original contributors for their
-respective implementations.
 
 ---
 
